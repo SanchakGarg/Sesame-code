@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sesame Controller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     CONNECT SCREEN
+════════════════════════════════════════ -->
+<div id="connect-screen">
+  <div class="connect-card">
+    <div class="connect-logo">🕷️</div>
+    <div class="connect-title">Sesame</div>
+    <div class="connect-sub">SPIDER ROBOT CONTROLLER v2</div>
+
+    <label for="ip-input">Sesame IP Address</label>
+    <input type="text" id="ip-input" placeholder="192.168.1.42" autocomplete="off" spellcheck="false">
+
+    <button class="btn-connect" onclick="connect()">⚡ Connect</button>
+    <div class="connect-status" id="connect-status"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONTROLLER
+════════════════════════════════════════ -->
+<div id="controller">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-logo">🕷️</span>
+    <span class="topbar-name">Sesame</span>
+    <span class="topbar-ip" id="topbar-ip">—</span>
+    <div class="status-pill">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Idle</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-stop" onclick="stopRobot()">⏹ STOP</button>
+    <button class="btn-disengage" onclick="disengageServos()">💤 Disengage</button>
+    <button class="btn-disconnect" onclick="disconnect()">Disconnect</button>
+  </div>
+
+  <!-- MAIN 3-COLUMN GRID -->
+  <div class="main-grid">
+
+    <!-- ── LEFT: Saved Poses & Animations ── -->
+    <div class="panel left-panel">
+      <div class="panel-header">📦 Saved</div>
+      <div class="panel-body">
+        <div class="saved-section-label">Quick Actions</div>
+        <div class="quick-btns">
+          <button class="btn-quick" onclick="sendCmd('home')">
+            <span class="ico">🏠</span>Home
+          </button>
+          <button class="btn-quick" onclick="sendCmd('x')">
+            <span class="ico">✖</span>Flat X
+          </button>
+        </div>
+        <div id="saved-list">
+          <div class="empty-msg">Nothing saved yet.<br>Build poses &amp; animations →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CENTER: Joint Control ── -->
+    <div class="panel center-panel">
+      <div class="panel-header">🎛 Joint Control</div>
+      <div class="panel-body" id="sliders"></div>
+    </div>
+
+    <!-- ── RIGHT: Builder ── -->
+    <div class="panel right-panel">
+      <div class="panel-header">🛠 Studio</div>
+      <div class="panel-body">
+
+        <!-- Save Pose -->
+        <div class="builder-section">
+          <div class="builder-label">Save Pose</div>
+          <input type="text" id="pose-name" class="nb" placeholder="Pose name..."
+            onkeydown="if(event.key==='Enter')savePose()">
+          <button class="btn-nb primary" onclick="savePose()">💾 Save Current Pose</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Animation Builder -->
+        <div class="builder-section">
+          <div class="builder-label">Animation Builder</div>
+          <div class="frame-counter" id="frame-count">0<small>frames</small></div>
+
+          <div style="margin-bottom:8px;">
+            <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px;">
+              Frame delay (ms)
+            </label>
+            <input type="number" id="frame-delay" value="300" min="50" max="5000"
+              style="width:100%;padding:8px;font-family:var(--mono);font-size:13px;border:2px solid var(--black);background:var(--cream);outline:none;">
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-nb secondary" onclick="addFrame()">＋ Add Frame</button>
+            <button class="btn-nb danger"    onclick="clearFrames()">🗑 Clear</button>
+          </div>
+        </div>
+
+        <div class="builder-section">
+          <input type="text" id="anim-name" class="nb" placeholder="Animation name..."
+            onkeydown="if(event.key==='Enter')saveAnimation()">
+          <button class="btn-nb primary" onclick="saveAnimation()">💾 Save Animation</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Export / Import -->
+        <div class="builder-section">
+          <div class="builder-label">Backup</div>
+          <div class="btn-row">
+            <button class="btn-nb secondary" onclick="exportData()">📤 Export</button>
+            <button class="btn-nb secondary" onclick="document.getElementById('import-file').click()">
+              📥 Import
+            </button>
+          </div>
+          <input type="file" id="import-file" accept=".json" style="display:none"
+            onchange="importData(event)">
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+</div><!-- /controller -->
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
